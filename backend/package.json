@@ -1,0 +1,1 @@
+{"name":"pashuraksha-backend","version":"1.0.0","type":"module","scripts":{"start":"node server.js","dev":"node --watch server.js"},"dependencies":{"express":"^4.21.2","cors":"^2.8.5","dotenv":"^16.4.7","firebase-admin":"^13.0.0"}}

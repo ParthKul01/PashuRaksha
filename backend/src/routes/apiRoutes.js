@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { getCows, getReadings, ingestReading } from '../controllers/cowController.js';
+import { latestPrediction } from '../controllers/predictionController.js';
+import { health } from '../controllers/healthController.js';
+import { wrap } from '../middleware/asyncHandler.js';
+import { auth } from '../middleware/deviceAuth.js';
+const router = Router();
+router.get('/health', health);
+router.get('/cows', wrap(getCows));
+router.get('/cows/:id/readings', wrap(getReadings));
+router.get('/cows/:id/prediction', wrap(latestPrediction));
+router.post('/sensor-data', auth, wrap(ingestReading));
+export default router;

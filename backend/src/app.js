@@ -1,0 +1,11 @@
+import express from 'express';
+import cors from 'cors';
+import { frontendOrigin } from './config/env.js';
+import apiRoutes from './routes/apiRoutes.js';
+import { errorHandler } from './middleware/errorHandler.js';
+const app = express();
+app.use(cors({ origin: frontendOrigin }));
+app.use(express.json({ limit: '16kb' }));
+app.use('/api', apiRoutes);
+app.use(errorHandler);
+export default app;
