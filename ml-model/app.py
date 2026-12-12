@@ -6,3 +6,6 @@ from controllers.prediction_controller import predict, health
 
 app = FastAPI(title='PashuRaksha AI')
 app.include_router(router)
+from demo_api import router as demo_router
+
+app.include_router(demo_router)
